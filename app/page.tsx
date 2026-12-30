@@ -22,8 +22,9 @@ export default function Home() {
             </span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-8 text-muted sm:text-lg">
-            Me interesa cómo el diseño y la tecnología pueden unirse para crear
-            experiencias digitales útiles, claras y agradables de usar.
+            Me enfoco en el desarrollo de software, la arquitectura y el diseño
+            de sistemas para construir soluciones sólidas, escalables y fáciles
+            de evolucionar.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
