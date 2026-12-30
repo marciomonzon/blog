@@ -8,12 +8,14 @@ let cancelActiveScroll: (() => void) | undefined;
 interface SmoothSectionLinkProps {
   href: string;
   className?: string;
+  "aria-label"?: string;
   children: ReactNode;
 }
 
 export function SmoothSectionLink({
   href,
   className,
+  "aria-label": ariaLabel,
   children,
 }: SmoothSectionLinkProps) {
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -28,7 +30,9 @@ export function SmoothSectionLink({
       return;
     }
 
-    const destination = new URL(href, window.location.href);
+    const destination = new URL(event.currentTarget.href);
+    if (destination.pathname !== window.location.pathname) return;
+
     const targetId = decodeURIComponent(destination.hash.slice(1));
     const target = destination.origin === window.location.origin
       ? document.getElementById(targetId)
@@ -39,7 +43,9 @@ export function SmoothSectionLink({
     const root = document.documentElement;
     const scrollPadding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
     const scrollMargin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-    const targetTop = target.getBoundingClientRect().top + window.scrollY - scrollPadding - scrollMargin;
+    const targetTop = target.id === "top"
+      ? 0
+      : target.getBoundingClientRect().top + window.scrollY - scrollPadding - scrollMargin;
     const maxScroll = root.scrollHeight - window.innerHeight;
     const end = Math.max(0, Math.min(targetTop, maxScroll));
     const start = window.scrollY;
@@ -94,7 +100,7 @@ export function SmoothSectionLink({
   }
 
   return (
-    <Link className={className} href={href} onClick={handleClick}>
+    <Link aria-label={ariaLabel} className={className} href={href} onClick={handleClick}>
       {children}
     </Link>
   );
