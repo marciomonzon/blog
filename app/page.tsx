@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { articles, formatDate } from "@/app/data/articles";
 import { projects } from "@/app/data/projects";
+import { SmoothSectionLink } from "@/app/components/smooth-section-link";
 
 const profileCards = [
   {
@@ -72,19 +73,20 @@ export default function Home() {
             de evolucionar.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              className="group inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 transition duration-200 hover:-translate-y-0.5 hover:bg-violet-700 hover:shadow-violet-700/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            <SmoothSectionLink
+              className="hero-action hero-action-primary group inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
               href="#proyectos"
             >
               Ver proyectos
-              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span>
-            </a>
-            <a
-              className="rounded-full px-4 py-3 text-sm font-semibold text-slate-600 transition hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+              <span aria-hidden="true" className="hero-action-icon">↗</span>
+            </SmoothSectionLink>
+            <SmoothSectionLink
+              className="hero-action hero-action-secondary group inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/75 px-5 py-3 text-sm font-semibold text-slate-600 shadow-sm shadow-slate-200/40 backdrop-blur focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
               href="#articulos"
             >
               Leer artículos
-            </a>
+              <span aria-hidden="true" className="hero-action-icon">→</span>
+            </SmoothSectionLink>
           </div>
           <p className="mt-10 text-xs font-medium tracking-wide text-slate-400">
             Ideas y proyectos, contados sin complicaciones.
