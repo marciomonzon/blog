@@ -1,20 +1,27 @@
+
 import type { NextConfig } from "next";
 
+const repository = process.env.GITHUB_REPOSITORY?.split("/")[1];
+const isUserOrOrgSite = repository?.endsWith(".github.io");
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
+  output: "export",
+  trailingSlash: true,
+  images: {
+    unoptimized: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
       },
     },
   },
+  ...(process.env.GITHUB_ACTIONS === "true" &&
+  repository &&
+  !isUserOrOrgSite
+    ? { basePath: `/${repository}` }
+    : {}),
 };
 
 export default nextConfig;
