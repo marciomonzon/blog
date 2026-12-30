@@ -41,6 +41,12 @@ const profileCards = [
   },
 ];
 
+const socialLinks = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/marcio-cm/" },
+  { name: "GitHub", href: "https://github.com/marciomonzon" },
+  { name: "Medium", href: "https://medium.com/@marcio.pcmonzon" },
+];
+
 export default function Home() {
   return (
     <main>
@@ -262,6 +268,40 @@ export default function Home() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="social-heading"
+        className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20"
+      >
+        <div className="flex flex-col gap-6 rounded-[2rem] border border-slate-200/70 bg-white/75 p-7 shadow-sm shadow-slate-900/[0.025] sm:flex-row sm:items-center sm:justify-between sm:p-9">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+              También estoy en
+            </p>
+            <h2
+              className="mt-2 text-2xl font-semibold tracking-[-0.05em] text-ink sm:text-3xl"
+              id="social-heading"
+            >
+              Sigamos conectados<span className="text-brand">.</span>
+            </h2>
+          </div>
+          <ul aria-label="Redes sociales" className="flex flex-wrap gap-3">
+            {socialLinks.map((social) => (
+              <li key={social.name}>
+                <a
+                  className="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-violet-200 hover:text-brand hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                  href={social.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {social.name}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </main>
