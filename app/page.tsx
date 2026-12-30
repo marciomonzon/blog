@@ -2,6 +2,37 @@ import Link from "next/link";
 import { articles, formatDate } from "@/app/data/articles";
 import { projects } from "@/app/data/projects";
 
+const expertise = [
+  {
+    title: "IA y desarrollo asistido",
+    skills: ["Agentes", "SDD", "OpenSpec", "Microsoft Copilot", "Claude"],
+  },
+  {
+    title: "Backend y calidad",
+    skills: ["C#", ".NET Core", "PHP", "Entity Framework Core", "Dapper", "Pruebas unitarias"],
+  },
+  {
+    title: "Arquitectura de software",
+    skills: ["Clean Architecture", "Vertical Slice", "Multicapa", "Microservicios"],
+  },
+  {
+    title: "Datos y cloud",
+    skills: ["SQL Server", "Oracle", "PostgreSQL", "Azure Cloud Services"],
+  },
+  {
+    title: "DevOps",
+    skills: ["Git", "Azure DevOps", "CI/CD", "Jenkins", "GitHub"],
+  },
+  {
+    title: "Frontend",
+    skills: ["Angular", "React", "JavaScript", "jQuery", "Vue.js"],
+  },
+  {
+    title: "Liderazgo técnico",
+    skills: ["Tech Lead", "Team Lead"],
+  },
+];
+
 export default function Home() {
   return (
     <main>
@@ -221,30 +252,45 @@ export default function Home() {
       <section className="mx-auto max-w-7xl scroll-mt-8 px-5 pb-20 sm:px-8 sm:pb-28" id="sobre-mi">
         <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-violet-100 via-white to-sky-100 p-7 shadow-sm shadow-violet-900/[0.04] sm:p-12 lg:p-16">
           <div className="absolute -right-16 -top-28 h-72 w-72 rounded-full bg-sky-200/40 blur-3xl" />
-          <div className="relative grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700">Un poco sobre mí</p>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.05em] text-ink sm:text-5xl">
-                Curiosidad que se convierte en proyectos.
-              </h2>
-            </div>
-            <div className="max-w-2xl self-end">
-              <p className="text-base leading-8 text-slate-600">
-                Soy Marcio Monzon. Este espacio reúne ideas, aprendizajes y
-                proyectos relacionados con la creación de productos digitales.
-              </p>
-              <p className="mt-4 text-base leading-8 text-slate-600">
-                Me gusta explorar cómo una buena experiencia nace de decisiones
-                cuidadas: entender el problema, elegir herramientas con criterio
-                y prestar atención a los detalles.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-2">
-                {["Ingeniería", "Producto", "Diseño", "Aprendizaje"].map((topic) => (
-                  <span className="rounded-full border border-white/90 bg-white/70 px-4 py-2 text-xs font-medium text-slate-600 shadow-sm shadow-indigo-900/[0.03]" key={topic}>
-                    {topic}
-                  </span>
-                ))}
+          <div className="relative">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700">Sobre mí</p>
+                <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.05em] text-ink sm:text-5xl">
+                  Desarrollo, arquitectura y liderazgo técnico.
+                </h2>
               </div>
+              <div className="max-w-2xl self-end">
+                <p className="text-base leading-8 text-slate-600">
+                  Soy Marcio Monzon, desarrollador de software con más de 12 años
+                  de experiencia en desarrollo, arquitectura de software y
+                  liderazgo técnico.
+                </p>
+                <p className="mt-4 text-base leading-8 text-slate-600">
+                  Mi trayectoria combina la construcción de soluciones backend
+                  y frontend, el diseño de sistemas y el acompañamiento de
+                  equipos técnicos. Me interesa seguir aprendiendo y aplicar
+                  cada herramienta con criterio para resolver problemas reales.
+                </p>
+                <p className="mt-5 inline-flex rounded-full border border-white/90 bg-white/70 px-4 py-2 text-xs font-semibold text-violet-800 shadow-sm shadow-indigo-900/[0.03]">
+                  Siempre aprendiendo
+                </p>
+              </div>
+            </div>
+
+            <div aria-label="Experiencia y áreas de especialidad" className="mt-12 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {expertise.map((area) => (
+                <div className="rounded-2xl border border-white/80 bg-white/65 p-5 shadow-sm shadow-indigo-900/[0.025] backdrop-blur-sm" key={area.title}>
+                  <h3 className="text-sm font-semibold tracking-tight text-ink">{area.title}</h3>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {area.skills.map((skill) => (
+                      <li className="list-none rounded-full bg-slate-100/80 px-3 py-1.5 text-[10px] font-medium text-slate-600" key={skill}>
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </div>

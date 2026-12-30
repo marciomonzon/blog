@@ -9,12 +9,12 @@ export const metadata: Metadata = {
     template: "%s | Marcio Monzon",
   },
   description:
-    "Proyectos, ideas y notas de Marcio Monzon sobre desarrollo de software, diseño y tecnología.",
+    "Marcio Monzon, desarrollador de software con más de 12 años de experiencia en desarrollo, arquitectura y liderazgo técnico.",
   applicationName: "Marcio Monzon",
   openGraph: {
     title: "Marcio Monzon",
     description:
-      "Proyectos, ideas y notas sobre desarrollo de software, diseño y tecnología.",
+      "Desarrollo de software, arquitectura de sistemas y liderazgo técnico. Siempre aprendiendo.",
     locale: "es",
     type: "website",
   },
