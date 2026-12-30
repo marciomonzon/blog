@@ -48,8 +48,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const otherArticles = articles.filter((item) => item.slug !== article.slug).slice(0, 2);
-
   return (
     <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
       <Link className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-xs font-medium text-slate-600 shadow-sm transition hover:border-violet-200 hover:text-brand" href="/#articulos">
@@ -84,24 +82,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </div>
       </article>
 
-      <aside className="mx-auto max-w-4xl pb-12">
-        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Sigue leyendo</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-ink">Más ideas<span className="text-brand">.</span></h2>
-          </div>
-          <Link className="text-xs font-semibold text-slate-600 transition hover:text-brand" href="/#articulos">Todos los artículos <span aria-hidden="true">↗</span></Link>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {otherArticles.map((item) => (
-            <Link className="group rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-900/[0.05]" href={`/blog/${item.slug}/`} key={item.slug}>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-brand">{item.category}</span>
-              <span className="mt-2 block font-semibold leading-snug tracking-tight text-ink transition group-hover:text-brand">{item.title}</span>
-              <span className="mt-4 block text-xs text-slate-400">{item.readingTime} de lectura <span aria-hidden="true">↗</span></span>
-            </Link>
-          ))}
-        </div>
-      </aside>
     </main>
   );
 }
