@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SmoothSectionLink } from "@/app/components/smooth-section-link";
 
 export function SiteHeader() {
   return (
@@ -12,12 +13,12 @@ export function SiteHeader() {
           Marcio Monzon
         </Link>
         <nav aria-label="Navegación principal" className="flex items-center gap-3 sm:gap-7">
-          <Link className="hidden text-xs font-medium text-slate-600 transition hover:text-brand sm:inline" href="/#proyectos">Proyectos</Link>
-          <Link className="hidden text-xs font-medium text-slate-600 transition hover:text-brand sm:inline" href="/#articulos">Artículos</Link>
-          <Link className="hidden text-xs font-medium text-slate-600 transition hover:text-brand md:inline" href="/#sobre-mi">Sobre mí</Link>
-          <Link className="rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-700 sm:px-5" href="/#proyectos">
+          <SmoothSectionLink className="hidden text-xs font-medium text-slate-600 transition hover:text-brand sm:inline" href="/#proyectos">Proyectos</SmoothSectionLink>
+          <SmoothSectionLink className="hidden text-xs font-medium text-slate-600 transition hover:text-brand sm:inline" href="/#articulos">Artículos</SmoothSectionLink>
+          <SmoothSectionLink className="hidden text-xs font-medium text-slate-600 transition hover:text-brand md:inline" href="/#sobre-mi">Sobre mí</SmoothSectionLink>
+          <SmoothSectionLink className="rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-700 sm:px-5" href="/#proyectos">
             Explorar <span aria-hidden="true">↗</span>
-          </Link>
+          </SmoothSectionLink>
         </nav>
       </div>
     </header>
