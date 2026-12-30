@@ -2,7 +2,7 @@ import Link from "next/link";
 import { articles, formatDate } from "@/app/data/articles";
 import { projects } from "@/app/data/projects";
 
-const expertise = [
+const profileCards = [
   {
     title: "IA y desarrollo asistido",
     skills: ["Agentes", "SDD", "OpenSpec", "Microsoft Copilot", "Claude"],
@@ -30,6 +30,14 @@ const expertise = [
   {
     title: "Liderazgo técnico",
     skills: ["Tech Lead", "Team Lead"],
+  },
+  {
+    title: "Certificaciones",
+    skills: ["AZ-900", "Agile Scrum Foundation", "Kanban Foundation"],
+  },
+  {
+    title: "Formación académica",
+    skills: ["Sistemas de Información", "Posgrado en Metodologías Ágiles"],
   },
 ];
 
@@ -114,91 +122,52 @@ export default function Home() {
       <section className="mx-auto max-w-7xl scroll-mt-8 px-5 py-16 sm:px-8 sm:py-24" id="proyectos">
         <div className="mb-10 flex flex-col justify-between gap-5 sm:mb-12 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Trabajo seleccionado</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Experiencia profesional</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl">
-              Proyectos con intención<span className="text-brand">.</span>
+              Proyectos y soluciones<span className="text-brand">.</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-muted">
-            Una selección de ideas en construcción y fichas listas para contar
-            el proceso detrás de cada proyecto.
+            Experiencia en desarrollo y modernización de sistemas, liderazgo
+            técnico y diseño de arquitecturas.
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
             <article
-              className={`group overflow-hidden rounded-[2rem] border transition duration-300 hover:-translate-y-1 ${
-                project.featured
-                  ? "border-indigo-900/10 bg-gradient-to-br from-indigo-950 via-violet-950 to-slate-900 text-white shadow-xl shadow-indigo-950/10 md:col-span-2 md:grid md:grid-cols-[1.05fr_0.95fr]"
-                  : "border-slate-200/80 bg-white/85 p-6 shadow-lg shadow-slate-900/[0.035] hover:border-violet-200 hover:shadow-xl hover:shadow-violet-900/[0.07] sm:p-8"
-              }`}
+              className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/70 bg-white/85 shadow-lg shadow-slate-900/[0.035] transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:bg-white hover:shadow-xl hover:shadow-violet-900/[0.07]"
               key={project.title}
             >
-              {project.featured && (
-                <div className="relative flex min-h-64 items-center justify-center overflow-hidden bg-gradient-to-br from-violet-500/30 via-indigo-400/10 to-sky-300/20 p-8 md:min-h-80">
-                  <div className="absolute -left-12 top-4 h-48 w-48 rounded-full bg-fuchsia-500/20 blur-3xl" />
-                  <div className="absolute -bottom-16 right-0 h-56 w-56 rounded-full bg-sky-400/20 blur-3xl" />
-                  <div className="relative w-full max-w-sm rotate-[-2deg] rounded-2xl border border-white/30 bg-white/10 p-3 shadow-2xl shadow-black/20 backdrop-blur-md transition duration-500 group-hover:rotate-0">
-                    <div className="rounded-xl bg-[#f8f8fc] p-4 text-slate-900 sm:p-5">
-                      <div className="flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-rose-400" />
-                        <span className="h-2 w-2 rounded-full bg-amber-400" />
-                        <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                        <span className="ml-auto h-2 w-16 rounded-full bg-slate-200" />
-                      </div>
-                      <div className="mt-5 rounded-lg bg-gradient-to-br from-violet-100 via-sky-50 to-rose-100 p-5">
-                        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-violet-700">Ideas para construir mejor</p>
-                        <p className="mt-2 max-w-xs text-2xl font-semibold leading-tight tracking-[-0.05em] text-slate-900">
-                          Código en claro.
-                        </p>
-                        <div className="mt-4 h-1.5 w-4/5 rounded-full bg-slate-300/70" />
-                        <div className="mt-2 h-1.5 w-3/5 rounded-full bg-slate-200" />
-                      </div>
-                      <div className="mt-3 grid grid-cols-3 gap-2">
-                        <span className="h-10 rounded-lg bg-violet-100" />
-                        <span className="h-10 rounded-lg bg-sky-100" />
-                        <span className="h-10 rounded-lg bg-rose-100" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
+              <div className="relative flex min-h-32 items-start justify-between overflow-hidden bg-gradient-to-br from-violet-50 via-indigo-50 to-sky-100/80 px-6 py-5">
+                <div className="absolute -right-8 -top-16 h-40 w-40 rounded-full bg-violet-200/50 blur-2xl transition-transform duration-500 group-hover:scale-125" />
+                <span className="relative mt-1 rounded-full border border-white/80 bg-white/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-violet-800 shadow-sm">
+                  {project.category}
+                </span>
+                <span className="relative text-4xl font-semibold tracking-[-0.08em] text-indigo-200/90">
+                  0{index + 1}
+                </span>
+              </div>
 
-              <div className={project.featured ? "flex flex-col justify-center p-7 sm:p-10 lg:p-12" : ""}>
-                <div className="flex items-center justify-between gap-4">
-                  <span className={`text-[10px] font-semibold uppercase tracking-[0.16em] ${project.featured ? "text-indigo-200" : "text-brand"}`}>
-                    {project.category}
-                  </span>
-                  <span className={`text-xs ${project.featured ? "text-white/45" : "text-slate-300"}`}>
-                    0{index + 1}
-                  </span>
-                </div>
-                <h3 className={`mt-4 text-2xl font-semibold tracking-[-0.04em] ${project.featured ? "text-white sm:text-3xl" : "text-ink"}`}>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <h3 className="text-xl font-semibold leading-snug tracking-[-0.04em] text-ink">
                   {project.title}
                 </h3>
-                <p className={`mt-3 text-sm leading-7 ${project.featured ? "max-w-lg text-indigo-100/75" : "text-muted"}`}>
+                <p className="mt-3 text-sm leading-7 text-muted">
                   {project.description}
                 </p>
-                <div className="mt-6 flex flex-wrap gap-2">
+                {project.contribution && (
+                  <p className="mt-4 w-fit rounded-full bg-violet-50 px-3 py-1.5 text-[10px] font-semibold text-violet-800">
+                    {project.contribution}
+                  </p>
+                )}
+                <div className="mt-auto flex flex-wrap gap-2 pt-6">
                   {project.technologies.map((technology) => (
-                    <span
-                      className={`rounded-full px-3 py-1.5 text-[10px] font-medium ${project.featured ? "border border-white/15 bg-white/10 text-indigo-100" : "bg-slate-100 text-slate-600"}`}
-                      key={technology}
-                    >
+                    <span className="rounded-full bg-slate-100 px-3 py-1.5 text-[10px] font-medium text-slate-600" key={technology}>
                       {technology}
                     </span>
                   ))}
                 </div>
-                {project.featured ? (
-                  <a className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-semibold text-indigo-950 transition hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#articulos">
-                    Explorar el blog <span aria-hidden="true">↗</span>
-                  </a>
-                ) : (
-                  <p className="mt-7 text-xs font-medium text-slate-400">
-                    Reemplaza esta ficha con un proyecto real
-                  </p>
-                )}
               </div>
             </article>
           ))}
@@ -279,7 +248,7 @@ export default function Home() {
             </div>
 
             <div aria-label="Experiencia y áreas de especialidad" className="mt-12 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {expertise.map((area) => (
+              {profileCards.map((area) => (
                 <div className="rounded-2xl border border-white/80 bg-white/65 p-5 shadow-sm shadow-indigo-900/[0.025] backdrop-blur-sm" key={area.title}>
                   <h3 className="text-sm font-semibold tracking-tight text-ink">{area.title}</h3>
                   <ul className="mt-3 flex flex-wrap gap-2">

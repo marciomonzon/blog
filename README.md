@@ -39,7 +39,6 @@ artículos se generan como páginas HTML durante `npm run build`.
 
 ## Añadir proyectos
 
-Edita `app/data/projects.ts` para cambiar las fichas de ejemplo por tus
-proyectos reales. Para cada uno, incluye una descripción concreta, tu rol, las
-tecnologías y, cuando corresponda, enlaces al demo o al repositorio. Las dos
-fichas marcadas como editables son plantillas, no proyectos publicados.
+Los proyectos se mantienen en `app/data/projects.ts`. Cada ficha incluye
+contexto, tecnologías y, cuando se indicó, el rol desempeñado. Añade ahí nuevas
+entradas siguiendo la estructura `Project`.

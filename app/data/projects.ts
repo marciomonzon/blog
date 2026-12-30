@@ -3,32 +3,54 @@ export type Project = {
   category: string;
   description: string;
   technologies: string[];
-  featured: boolean;
+  contribution?: string;
 };
 
 export const projects: Project[] = [
   {
-    title: "Código en claro",
-    category: "Blog personal · En desarrollo",
+    title: "Revitalización de sistema GED",
+    category: "Gestión documental",
     description:
-      "Un espacio editorial para compartir ideas sobre ingeniería, diseño de producto y desarrollo de software.",
-    technologies: ["Next.js", "Tailwind CSS", "GitHub Pages"],
-    featured: true,
+      "Revitalización de un sistema de gestión electrónica de documentos (GED), combinando desarrollo de software y liderazgo de equipo.",
+    technologies: ["C#", "ASP.NET", "JavaScript", "jQuery", "Oracle"],
+    contribution: "Liderazgo de equipo",
   },
   {
-    title: "Tu próximo proyecto",
-    category: "Ficha editable",
+    title: "Sistema para agronegocios",
+    category: "Agronegocios",
     description:
-      "Añade aquí el reto que resolviste, tu contribución y el resultado que conseguiste.",
-    technologies: ["Tu rol", "Tecnologías", "Impacto"],
-    featured: false,
+      "Desarrollo de un sistema web para el sector de agronegocios con persistencia de datos en SQL Server.",
+    technologies: ["C#", "ASP.NET", "SQL Server"],
   },
   {
-    title: "Otro caso de estudio",
-    category: "Ficha editable",
+    title: "Evolución de ERP y solución financiera",
+    category: "ERP · Finanzas",
     description:
-      "Presenta una segunda experiencia real con contexto, decisiones y aprendizajes.",
-    technologies: ["Tu rol", "Tecnologías", "Impacto"],
-    featured: false,
+      "Mantenimiento y ajustes a un ERP desarrollado en Visual Basic. Posteriormente, desarrollo de una aplicación para el departamento financiero con C# y Windows Forms.",
+    technologies: ["Visual Basic", "C#", "Windows Forms"],
+  },
+  {
+    title: "Sistema para gestión inmobiliaria",
+    category: "Sector inmobiliario",
+    description:
+      "Sistema inmobiliario desarrollado con C# y ASP.NET Core, con acceso a datos mediante Dapper y Oracle.",
+    technologies: ["C#", "ASP.NET Core", "Dapper", "Oracle"],
+    contribution: "Tech Lead · Scrum Master",
+  },
+  {
+    title: "Modernización de aplicaciones",
+    category: "Modernización · Cloud",
+    description:
+      "Participé en iniciativas de modernización con C#, ASP.NET Core y SQL Server, incluyendo una solución en Azure y otra basada en Clean Architecture. Fui Tech Lead en dos proyectos, Scrum Master y lideré equipos multiculturales.",
+    technologies: ["C#", "ASP.NET Core", "SQL Server", "Azure", "Clean Architecture"],
+    contribution: "Tech Lead · Scrum Master · Equipos multiculturales",
+  },
+  {
+    title: "Desarrollo para banco digital",
+    category: "Banco Digital",
+    description:
+      "Participé como desarrollador en equipos de un banco digital, incluido el equipo antifraude, dentro de una plataforma basada en microservicios.",
+    technologies: ["C#", "ASP.NET", "Node.js", "Redis", "Kafka", "Microservicios"],
+    contribution: "Desarrollador · equipo antifraude",
   },
 ];
