@@ -9,13 +9,17 @@ export type Article = {
   sections: {
     heading: string;
     paragraphs: string[];
+    links?: {
+      label: string;
+      url: string;
+    }[];
   }[];
 };
 
 export const articles: Article[] = [
   {
     slug: "frozen-dictionary-net-11-cache-en-memoria",
-    title: "FrozenDictionary en .NET 11: una alternativa para implementar caches en memoria",
+    title: "FrozenDictionary en .NET 11: cachés en memoria rápidas e inmutables",
     description:
       "Características de FrozenDictionary y su aplicación en escenarios de caché en memoria con .NET 11.",
     category: "Backend",
@@ -59,7 +63,12 @@ export const articles: Article[] = [
         heading: "Referencia oficial",
         paragraphs: [
           "Documentación de Microsoft:",
-          "FrozenDictionary<TKey, TValue> – .NET 11: https://learn.microsoft.com/en-us/dotnet/api/system.collections.frozen.frozendictionary-2?view=net-11.0",
+        ],
+        links: [
+          {
+            label: "FrozenDictionary<TKey, TValue> – .NET 11",
+            url: "https://learn.microsoft.com/es-es/dotnet/api/system.collections.frozen.frozendictionary-2?view=net-11.0",
+          },
         ],
       },
     ],

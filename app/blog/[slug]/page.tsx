@@ -76,6 +76,17 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 {section.paragraphs.map((paragraph) => (
                   <p className="m-0 text-sm leading-8 text-slate-600 sm:text-base" key={paragraph}>{paragraph}</p>
                 ))}
+                {section.links?.map((link) => (
+                  <a
+                    className="inline-flex text-sm font-semibold text-brand underline decoration-violet-200 underline-offset-4 transition hover:text-violet-800 sm:text-base"
+                    href={link.url}
+                    key={link.url}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {link.label}
+                  </a>
+                ))}
               </div>
             </section>
           ))}
