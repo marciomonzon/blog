@@ -59,3 +59,11 @@ artículos se generan como páginas HTML durante `npm run build`.
 Los proyectos se mantienen en `app/data/projects.ts`. Cada ficha incluye
 contexto, tecnologías y, cuando se indicó, el rol desempeñado. Añade ahí nuevas
 entradas siguiendo la estructura `Project`.
+
+## ⚖️ Licencia y permisos
+
+El código de este repositorio no está disponible bajo una licencia gratuita.
+No puede utilizarse, copiarse, modificarse ni distribuirse sin autorización
+previa.
+
+Para publicar un artículo en este blog, es necesario consultarme primero.
