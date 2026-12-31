@@ -14,6 +14,57 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "frozen-dictionary-net-11-cache-en-memoria",
+    title: "FrozenDictionary en .NET 11: una alternativa para implementar caches en memoria",
+    description:
+      "Características de FrozenDictionary y su aplicación en escenarios de caché en memoria con .NET 11.",
+    category: "Backend",
+    date: "2026-12-31",
+    readingTime: "4 min",
+    introduction:
+      "Estuve leyendo la documentación de FrozenDictionary para su utilización en .NET 11 y encontré características muy interesantes para su aplicación en escenarios de caché en memoria.",
+    sections: [
+      {
+        heading: "FrozenDictionary y sus características",
+        paragraphs: [
+          "FrozenDictionary es una estructura de datos que ofrece excelentes características para escenarios donde necesitamos realizar búsquedas (lookup) con alto rendimiento.",
+          "A continuación, comparto algunas de sus principales características:",
+          "Inmutable: una vez creado, sus datos no pueden modificarse.",
+          "Read-only: al ser inmutable, es una estructura de solo lectura.",
+          "Alto rendimiento: ofrece un excelente rendimiento en operaciones de búsqueda (lookup).",
+          "Costo de creación: su creación puede ser costosa, por lo que no es la mejor opción cuando necesitamos crear y reconstruir la estructura con mucha frecuencia.",
+          "Sin embargo, cuando se utiliza repetidamente para realizar búsquedas, ofrece un rendimiento muy interesante.",
+          "Ideal para el startup: resulta especialmente interesante cuando se crea durante el inicio de la aplicación y luego se reutiliza para realizar consultas.",
+        ],
+      },
+      {
+        heading: "FrozenDictionary aplicado a Memory Cache",
+        paragraphs: [
+          "El uso de FrozenDictionary puede ser una excelente alternativa para implementar cachés en memoria.",
+          "Su principal ventaja en este escenario está relacionada con el rendimiento de las búsquedas y la posibilidad de mantener una estructura inmutable durante su utilización.",
+          "Por ejemplo, podemos utilizar sus claves para localizar rápidamente los datos almacenados en memoria.",
+          "También es importante considerar el ciclo de vida del caché: cargar los datos cuando sea necesario, invalidarlos cuando la fuente original sea actualizada y volver a cargarlos para mantener la información actualizada.",
+          "Además, cuando trabajamos con operaciones concurrentes, podemos utilizar mecanismos como Semaphore para controlar el acceso a las operaciones de carga y actualización.",
+        ],
+      },
+      {
+        heading: "Conclusión",
+        paragraphs: [
+          "FrozenDictionary es una excelente opción para escenarios donde necesitamos realizar muchas operaciones de búsqueda y no necesitamos modificar constantemente la estructura de datos.",
+          "Su costo de creación hace que sea especialmente interesante cuando se construye durante el startup de la aplicación y se reutiliza a lo largo de su ejecución.",
+          "Para implementaciones de Memory Cache en .NET, puede ser una alternativa muy interesante, especialmente cuando buscamos un alto rendimiento en operaciones de lookup y acceso a los datos en tiempo real.",
+        ],
+      },
+      {
+        heading: "Referencia oficial",
+        paragraphs: [
+          "Documentación de Microsoft:",
+          "FrozenDictionary<TKey, TValue> – .NET 11: https://learn.microsoft.com/en-us/dotnet/api/system.collections.frozen.frozendictionary-2?view=net-11.0",
+        ],
+      },
+    ],
+  },
+  {
     slug: "memory-cache-en-net-alternativa-a-redis",
     title: "Memory Cache en .NET: una alternativa a Redis",
     description:
