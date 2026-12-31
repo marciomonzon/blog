@@ -14,6 +14,65 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "memory-cache-em-net-alternativa-ao-redis",
+    title: "Memory Cache em .NET: uma alternativa ao Redis",
+    description:
+      "Uma visão sobre o uso de cache em memória no .NET, incluindo FrozenDictionary, controle de concorrência e gerenciamento da atualização dos dados.",
+    category: "Backend",
+    date: "2026-12-31",
+    readingTime: "5 min",
+    introduction:
+      "Quando falamos sobre estratégias de cache em aplicações .NET, o Redis é uma das soluções conhecidas e utilizadas. Porém, existe outro caminho: trabalhar com cache diretamente em memória, utilizando os recursos disponíveis no próprio .NET e C#. Essa abordagem pode ser uma alternativa interessante para projetos que não podem utilizar Redis, principalmente por questões de custos ou infraestrutura.",
+    sections: [
+      {
+        heading: "Redis ou Memory Cache?",
+        paragraphs: [
+          "O Redis oferece uma estrutura externa para armazenamento e consulta de dados em memória.",
+          "Já uma implementação de Memory Cache permite manter os dados diretamente na memória da aplicação, sem depender de um serviço externo.",
+          "Apesar das diferenças de implementação, a ideia principal continua sendo a mesma: armazenar informações para evitar consultas desnecessárias à fonte de dados original.",
+        ],
+      },
+      {
+        heading: "Utilizando FrozenDictionary",
+        paragraphs: [
+          "Em uma implementação de cache em memória com .NET e C#, podemos utilizar o FrozenDictionary para organizar os dados e realizar buscas por meio de suas keys.",
+          "Nesse cenário, as keys são utilizadas para localizar as informações armazenadas diretamente na memória.",
+          "O FrozenDictionary é uma alternativa interessante para essa estrutura de consulta, considerando que o objetivo é trabalhar com dados armazenados em memória.",
+        ],
+      },
+      {
+        heading: "Controle de concorrência com Semaphore",
+        paragraphs: [
+          "Outro ponto importante é o controle de concorrência.",
+          "Para tratar esse cenário, podemos utilizar Semaphore, controlando o acesso às operações relacionadas ao cache.",
+          "Isso merece atenção principalmente quando diferentes requisições podem tentar acessar ou atualizar os dados simultaneamente.",
+        ],
+      },
+      {
+        heading: "O gerenciamento do cache continua sendo necessário",
+        paragraphs: [
+          "Um ponto importante é entender que trabalhar com cache em memória não significa apenas carregar os dados uma vez e deixá-los disponíveis.",
+          "A mesma lógica de gerenciamento utilizada em uma solução com Redis também precisa ser considerada.",
+          "Por exemplo:",
+          "- Quando o cache estiver vazio, os dados podem ser carregados a partir do banco de dados.",
+          "- Quando ocorrer uma atualização na fonte original, é necessário considerar a invalidação ou limpeza dos dados armazenados no cache.",
+          "- Após a atualização da origem, o cache precisa ser carregado novamente para disponibilizar as informações atualizadas.",
+          "Ou seja, independentemente da tecnologia utilizada, precisamos pensar em como os dados entram no cache, como são consultados e como são atualizados quando a fonte original sofre alterações.",
+        ],
+      },
+      {
+        heading: "Conclusão",
+        paragraphs: [
+          "Redis e Memory Cache são caminhos diferentes para implementar estratégias de cache em aplicações .NET.",
+          "Enquanto o Redis utiliza uma infraestrutura externa, o Memory Cache permite trabalhar diretamente com os dados na memória da aplicação.",
+          "A utilização de FrozenDictionary para trabalhar com keys e Semaphore para controle de concorrência são elementos que podem fazer parte dessa implementação.",
+          "Entretanto, a escolha de trabalhar com cache em memória não elimina a necessidade de pensar no gerenciamento dos dados. Carregamento, atualização, invalidação e sincronização com a fonte original continuam sendo aspectos importantes.",
+          "Para projetos nos quais a utilização de Redis não é viável, principalmente por questões de custos, o Memory Cache pode ser uma alternativa a considerar.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "patrones-arquitectonicos-de-software",
     title: "Patrones arquitectónicos de software",
     description:
