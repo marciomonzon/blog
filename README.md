@@ -1,10 +1,22 @@
-# Marcio Monzon
+# 👋 Hola, soy Marcio Monzon
 
-Portfolio y blog estático en español sobre desarrollo de software, diseño de
-producto y aprendizaje continuo. Está construido con Next.js y Tailwind CSS, y
-preparado para publicarse en GitHub Pages.
+Bienvenido a mi portfolio y blog personal. Aquí comparto ideas sobre desarrollo
+de software, arquitectura, diseño de sistemas y aprendizaje continuo.
 
-## Desarrollo local
+Este proyecto está construido con **Next.js** y **Tailwind CSS**, y se publica
+como sitio estático en GitHub Pages.
+
+## ✍️ Conoce mi blog
+
+Te invito a visitar y conocer mis artículos:
+
+**🔗 [Mi blog](https://marciomonzon.github.io/blog)**
+
+También puedes conectar conmigo en LinkedIn:
+
+**💼 [Marcio Monzon en LinkedIn](https://www.linkedin.com/in/marcio-cm/)**
+
+## 🚀 Desarrollo local
 
 ```bash
 npm ci
@@ -19,7 +31,7 @@ npm run build
 npx serve out
 ```
 
-## Publicar en GitHub Pages
+## 🌐 Publicar en GitHub Pages
 
 1. Sube el repositorio a GitHub en la rama `main`.
 2. En **Settings → Pages → Build and deployment**, elige **GitHub Actions** como
@@ -36,13 +48,13 @@ organización (`usuario.github.io`), se publica desde la raíz.
    `https://portfolio.example.com`. El valor también permite definir el dominio
    canónico y las URLs de sitemap fuera de GitHub Pages.
 
-## Añadir un artículo
+## 📝 Añadir un artículo
 
 Edita `app/data/articles.ts` y agrega una entrada a `articles`, con un `slug`
 único, fecha en formato `AAAA-MM-DD`, descripción, categoría y secciones. Los
 artículos se generan como páginas HTML durante `npm run build`.
 
-## Añadir proyectos
+## 🧩 Añadir proyectos
 
 Los proyectos se mantienen en `app/data/projects.ts`. Cada ficha incluye
 contexto, tecnologías y, cuando se indicó, el rol desempeñado. Añade ahí nuevas
